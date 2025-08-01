@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  :root {
+    /* Brand Colors - Stripe-inspired palette */
+    --brand-primary: #0A2540;
+    --background: #F6F9FC;
+    --component-bg: #FFFFFF;
+    --accent: #635BFF;
+    --accent-hover: #564EEE;
+    --text-primary: #30313D;
+    --text-secondary: #525F7F;
+    --border: #E6E6E6;
+    --success: #22C55E;
+    --warning: #FBBF24;
+    --error: #EF4444;
+    
+    /* shadcn/ui variables */
+    --background: 246 249 252;
+    --foreground: 48 49 61;
+    --card: 255 255 255;
+    --card-foreground: 48 49 61;
+    --popover: 255 255 255;
+    --popover-foreground: 48 49 61;
+    --primary: 99 91 255;
+    --primary-foreground: 255 255 255;
+    --secondary: 230 230 230;
+    --secondary-foreground: 48 49 61;
+    --muted: 246 249 252;
+    --muted-foreground: 82 95 127;
+    --accent: 99 91 255;
+    --accent-foreground: 255 255 255;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+    --border: 230 230 230;
+    --input: 230 230 230;
+    --ring: 99 91 255;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 10 37 64;
+    --foreground: 255 255 255;
+    --card: 10 37 64;
+    --card-foreground: 255 255 255;
+    --popover: 10 37 64;
+    --popover-foreground: 255 255 255;
+    --primary: 99 91 255;
+    --primary-foreground: 255 255 255;
+    --secondary: 48 49 61;
+    --secondary-foreground: 255 255 255;
+    --muted: 48 49 61;
+    --muted-foreground: 82 95 127;
+    --accent: 99 91 255;
+    --accent-foreground: 255 255 255;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+    --border: 48 49 61;
+    --input: 48 49 61;
+    --ring: 99 91 255;
+  }
+}
+
+@layer utilities {
+  .text-brand-primary {
+    color: var(--brand-primary);
+  }
+  
+  .bg-brand-primary {
+    background-color: var(--brand-primary);
+  }
+  
+  .text-accent {
+    color: var(--accent);
+  }
+  
+  .bg-accent {
+    background-color: var(--accent);
+  }
+  
+  .border-accent {
+    border-color: var(--accent);
+  }
+  
+  .hover\:bg-accent-hover:hover {
+    background-color: var(--accent-hover);
+  }
+  
+  .gradient-hero {
+    background: linear-gradient(120deg, #F6F9FC 0%, #E6E9EE 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(to right, #635BFF, #8A84FF);
+  }
+  
+  .shadow-card {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button, a {
+  transition: all 0.2s ease;
+}
+
+/* Focus rings */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+}
+
+/* Custom animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+/* Skeleton loading animation */
+@keyframes skeleton {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: skeleton 1.5s infinite;
+}
